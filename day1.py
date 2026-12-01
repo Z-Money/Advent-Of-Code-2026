@@ -1,16 +1,24 @@
+nums = {}
 with open("day1_pt1_input.txt", 'r') as file:
-   nums = [int(line.strip()) for line in file]
+   for line in file:
+      if int(line) in nums:
+        nums[int(line)] += 1
+      else:
+        nums[int(line)] = 1
 
-# Initial solution
-num_count = [0] * (max(nums) + 1)
-for num in nums:
-  num_count[num] += 1
-  
+# Part 1  
+def getMax(nums):
+  maxVal = (0, 0)
+  for key in nums.keys():
+    if nums[key] > maxVal[1]:
+        maxVal = (key, nums[key])
+  nums.pop(maxVal[0])
+  return maxVal[0]
+
 total = 1
 
 for i in range(3):
-    index = num_count.index(max(num_count))
+    index = getMax(nums)
+    print(index)
     total *= index
-    num_count[index] = 0
-
 print(total)
