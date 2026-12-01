@@ -17,26 +17,35 @@ public class day1 {
             }
         }
 
-        int total = 1;
+        int maxTotal = 1, minTotal = 1;
         for (int i = 0; i < 3; i++) {
-            Map.Entry<Integer, Integer> entry = getMax(nums);
-            if (entry != null) {
-                total *= entry.getKey();
-                nums.remove(entry.getKey());
-            }
+            maxTotal *= getMax(nums);
+            minTotal *= getMin(nums);
         }
-        System.out.printf("Total:%d%n", total);
+        System.out.printf("Max Total: %d, Min Total: %d%n", maxTotal, minTotal);
 
         scan.close();
     }
 
-    private static Map.Entry<Integer, Integer> getMax(Map<Integer, Integer> nums) {
+    private static int getMax(Map<Integer, Integer> nums) {
         Map.Entry<Integer, Integer> maxEntry = null;
         for (Map.Entry<Integer, Integer> entry : nums.entrySet()) {
             if (maxEntry == null || entry.getValue() > maxEntry.getValue()) {
                 maxEntry = entry;
             }
         }
-        return maxEntry;
+        nums.remove(maxEntry.getKey());
+        return maxEntry.getKey();
+    }
+
+    private static int getMin(Map<Integer, Integer> nums) {
+        Map.Entry<Integer, Integer> minEntry = null;
+        for (Map.Entry<Integer, Integer> entry : nums.entrySet()) {
+            if (minEntry == null || entry.getValue() < minEntry.getValue()) {
+                minEntry = entry;
+            }
+        }
+        nums.remove(minEntry.getKey());
+        return minEntry.getKey();
     }
 }
