@@ -1,5 +1,5 @@
 nums = {}
-with open("day1_pt1_input.txt", "r") as file:
+with open("day1_input.txt", "r") as file:
     for line in file:
         if int(line) in nums:
             nums[int(line)] += 1
